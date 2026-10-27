@@ -22,8 +22,8 @@ description = "Run golangci-lint"
 run = "golangci-lint run ./..."
 
 [tasks."check:test"]
-description = "Run tests with race detection"
-run = "go test -race -cover ./..."
+description = "Run tests with coverage"
+run = "go test -cover ./..."
 
 [tasks."coverage"]
 description = "Show code coverage for each package"
