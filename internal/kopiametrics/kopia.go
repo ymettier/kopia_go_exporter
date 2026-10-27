@@ -41,6 +41,8 @@ var getEffectivePolicyFunc = policy.GetEffectivePolicy
 // invalidated after this duration to drop entries that are no longer used.
 const filterCacheTTL = 86400 * time.Second
 
+const kopiaConfigFilePermissions = 0o600
+
 // Metric label names used by all gauge vectors.
 const (
 	labelHost      = "host"
@@ -214,12 +216,15 @@ func (k *KopiaClient) GenerateConfigFile(ctx context.Context) error {
 		TrustedServerCertificateFingerprint: k.cfg.Kopia.APIServer.Fingerprint,
 	}
 
-	l.Debug("Generate ConfigFile and try to connect to server", "ConfigFile", k.configFile, "URL", config.RedactURL(k.cfg.Kopia.APIServer.RepositoryURL, true))
+	l.Debug("Generate ConfigFile and try to connect to server",
+		"ConfigFile", k.configFile,
+		"URL", config.RedactURL(k.cfg.Kopia.APIServer.RepositoryURL, true),
+	)
 	if err := repo.ConnectAPIServer(ctx, k.configFile, &serverInfo, k.client.Password, &opts); err != nil {
 		l.Error("Failed to generate configFile", "err", err, "ConfigFile", k.configFile)
 		return err
 	}
-	if err := os.Chmod(k.configFile, 0o600); err != nil {
+	if err := os.Chmod(k.configFile, kopiaConfigFilePermissions); err != nil {
 		l.Debug("Failed to set restrictive permissions on config file", "ConfigFile", k.configFile, "err", err)
 	}
 	l.Debug("Successfully generated configFile", "ConfigFile", k.configFile)

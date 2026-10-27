@@ -68,7 +68,7 @@ func (ex *Exporter) Run(ctx context.Context) {
 	mux.Handle("/metrics", promhttp.HandlerFor(ex.Reg, promhttp.HandlerOpts{}))
 	srv := ex.newHTTPServer(mux)
 
-	listener, err := net.Listen("tcp", srv.Addr)
+	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", srv.Addr)
 	if err != nil {
 		l.Error("HTTP server error", "port", ex.cfg.Port, "err", err)
 		return

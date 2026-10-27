@@ -7,6 +7,7 @@ import (
 	"context"
 	_ "embed"
 	"flag"
+	"fmt"
 	"os"
 	"os/signal"
 	"strings"
@@ -87,6 +88,7 @@ func main() {
 		if err == flag.ErrHelp {
 			os.Exit(0)
 		}
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 
