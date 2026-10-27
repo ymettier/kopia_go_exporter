@@ -25,6 +25,10 @@ run = "golangci-lint run ./..."
 description = "Run tests with race detection"
 run = "go test -race -cover ./..."
 
+[tasks."coverage"]
+description = "Show code coverage for each package"
+run = "go test -cover ./..."
+
 [tasks."check"]
 description = "Run formatting, lint, and tests"
 depends = ["check:fmt", "check:lint", "check:test"]
